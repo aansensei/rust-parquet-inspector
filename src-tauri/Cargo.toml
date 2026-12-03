@@ -1,0 +1,33 @@
+[package]
+name = "chronicle-grid"
+version = "0.1.0"
+description = "ChronicleGrid: local high-performance Parquet, CSV, JSON, and SQLite inspector"
+authors = ["ChronicleGrid Contributors"]
+edition = "2021"
+
+[lib]
+# Unique lib name avoids Windows binary/library symbol collision (cargo#8519).
+# Desktop-only rlib avoids Windows PE 65,535 export ordinal limit on cdylib with DataFusion.
+name = "chronicle_grid_lib"
+crate-type = ["rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+tauri-plugin-dialog = "2"
+# Use datafusion::arrow and datafusion::parquet rather than separate arrow/parquet crates to avoid version skew.
+datafusion = "56.0"
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "sync", "fs"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+rusqlite = { version = "0.43", features = ["bundled"] }
+anyhow = "1"
+
+[profile.release]
+codegen-units = 1
+lto = true
+opt-level = 3
+panic = "abort"
+strip = true

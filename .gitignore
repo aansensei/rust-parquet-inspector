@@ -1,0 +1,26 @@
+# Reference repositories (never commit)
+_refs/
+
+# Build artifacts & dependencies
+target/
+src-tauri/target/
+src-tauri/gen/
+node_modules/
+dist/
+dist-ssr/
+
+# Generated sample / benchmark outputs
+*.parquet
+
+# Environment files
+.env
+.env.*
+
+# Logs & local files
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+*.local
+.DS_Store
